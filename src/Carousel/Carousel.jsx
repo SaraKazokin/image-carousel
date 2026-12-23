@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import CarouselItem from "./CarouselItem";
 import "./Carousel.css";
 
@@ -8,6 +8,19 @@ function Carousel({ images, intervalSeconds =3 }) {
     const move = (step) => {
         setSelected((prev) => (prev + step + images.length) % images.length)
     };
+
+    useEffect(() => {
+        console.log("effect: start timer", selected);
+
+        const timer = setInterval(() => {
+            setSelected((prev) => (prev + 1) % images.length);
+        }, intervalSeconds * 1000);
+
+        return () => {
+            console.log("cleanup: clear timer", selected);
+            clearInterval(timer);
+        };
+    }, [selected, intervalSeconds, images.length]);
 
     return (
         <div className="carousel">
@@ -19,10 +32,10 @@ function Carousel({ images, intervalSeconds =3 }) {
             )}
 
             <button className="carousel-arrow prev" onClick={() => move(-1)}>
-                {"<"}
+                &#10094;
             </button>
             <button className="carousel-arrow next" onClick={() => move(1)}>
-                {">"}
+                &#10095;
             </button>
 
             <div className="carousel-dots">
