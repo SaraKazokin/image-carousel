@@ -48,4 +48,97 @@
   }
 }
 
-/* כפתורי החצים 
+/* כפתורי החצים */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.carousel-arrow:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.carousel-arrow.prev {
+  left: 12px;
+}
+
+.carousel-arrow.next {
+  right: 12px;
+}
+
+/* נקודות הניווט בתחתית הקרוסלה */
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 28px;
+  height: 5px;
+  border-radius: 3px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.carousel-dot.active {
+  background: #ffffff;
+  transform: scaleX(1.15);
+}
+
+/* הודעות טעינה ושגיאה */
+.carousel-message {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 12px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+}
+
+.carousel-message.error {
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+/* שקופיות טקסט */
+.slide-text {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+  direction: rtl;
+}
+
+.slide-text.alt {
+  background: #0ea5e9;
+}

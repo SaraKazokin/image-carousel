@@ -13,6 +13,16 @@ function Carousel({ images, intervalSeconds }) {
                         <CarouselItem key={index} src={src} alt={`Slide ${index + 1}`} />
                     )
             )}
+
+            <div className="carousel-dots">
+                {images.map((_, index) => (
+                    <button
+                        key={index}
+                        className={`carousel-dot ${index === selected ? "active" : ""}`}
+                        onClick={() => setSelected(index)}
+                    />
+                ))}
+            </div>
         </div>
     );
 }
