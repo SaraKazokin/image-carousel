@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Carousel from "./Carousel/Carousel";
 import RecipesCarousel from "./RecipesCarousel/RecipesCarousel";
 
@@ -9,10 +10,19 @@ const images = [
 ];
 
 function App() {
+  const [showRecipes, setShowRecipes] = useState(true);
+
   return (
     <div>
       <Carousel images={images} intervalSeconds={3} />
-      <RecipesCarousel />
+
+      <div style={{ textAlign: "center", margin: "16px 0" }}>
+        <button onClick={() => setShowRecipes((prev) => !prev)}>
+          {showRecipes ? "הסתר קרוסלת מתכונים" : "הצג קרוסלת מתכונים"}        
+        </button>
+      </div>
+      
+      {showRecipes && <RecipesCarousel />}
     </div>
   );
 }
