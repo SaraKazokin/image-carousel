@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Carousel from "../Carousel/Carousel";
+import GenericCarousel from "../GenericCarousel/GenericCarousel";
 
 const RECIPES_URL =
     "https://dummyjson.com/recipes?limit=6&select=name,image";
@@ -51,7 +51,13 @@ function RecipesCarousel() {
         return <div className="carousel-message error">שגיאה: {error}</div>;
     }
 
-    return <Carousel images={images} intervalSeconds={4} />;
+    return (
+        <GenericCarousel intervalSeconds={4}>
+            {images.map((src) => (
+                <img key={src} src={src} alt="מתכון" />
+            ))}
+        </GenericCarousel>
+    );
 }
 
 export default RecipesCarousel;
